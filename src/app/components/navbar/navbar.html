@@ -1,0 +1,75 @@
+<!-- <p>navbar works!</p> -->
+<header class="sticky top-0 z-50 border-b border-white/10 bg-slate-950/80 backdrop-blur-xl">
+  <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4">
+
+    <a routerLink="/" class="group flex items-center gap-3" (click)="closeMenu()">
+      <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-600 text-lg font-bold text-white shadow-lg shadow-cyan-500/20 transition-transform duration-300 group-hover:scale-110">
+        R
+      </div>
+
+      <div>
+        <h1 class="text-lg font-bold tracking-wide text-white">Rajendra</h1>
+        <p class="text-xs text-slate-400">Full Stack Developer</p>
+      </div>
+    </a>
+
+    <div class="hidden items-center gap-2 lg:flex">
+      @for (item of navItems; track item.route) {
+        <a
+          [routerLink]="item.route"
+          routerLinkActive="active-nav"
+          [routerLinkActiveOptions]="{ exact: item.route === '/' }"
+          class="nav-link"
+        >
+          <span class="text-base">{{ item.icon }}</span>
+          <span>{{ item.label }}</span>
+        </a>
+      }
+    </div>
+
+    <div class="flex items-center gap-3">
+      <button
+        type="button"
+        (click)="toggleTheme()"
+        class="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-slate-300 transition duration-300 hover:bg-white/10 hover:text-white"
+      >
+        @if (isDarkMode()) {
+          <span class="text-lg">☀️</span>
+        } @else {
+          <span class="text-lg">🌙</span>
+        }
+      </button>
+
+      <button
+        type="button"
+        (click)="toggleMenu()"
+        class="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-slate-300 transition duration-300 hover:bg-white/10 hover:text-white lg:hidden"
+      >
+        @if (isMenuOpen()) {
+          <span class="text-xl">✕</span>
+        } @else {
+          <span class="text-xl">☰</span>
+        }
+      </button>
+    </div>
+  </nav>
+
+  @if (isMenuOpen()) {
+    <div class="mobile-menu border-t border-white/10 bg-slate-950 px-5 pb-5 lg:hidden">
+      <div class="mx-auto flex max-w-7xl flex-col gap-2 pt-4">
+        @for (item of navItems; track item.route) {
+          <a
+            [routerLink]="item.route"
+            routerLinkActive="active-nav"
+            [routerLinkActiveOptions]="{ exact: item.route === '/' }"
+            class="nav-link"
+            (click)="closeMenu()"
+          >
+            <span class="text-base">{{ item.icon }}</span>
+            <span>{{ item.label }}</span>
+          </a>
+        }
+      </div>
+    </div>
+  }
+</header>
